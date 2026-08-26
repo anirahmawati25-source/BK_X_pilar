@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Berpikir Komputasional — Kelas X</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+:root{
+  --bg-deep:#0E1C2E;
+  --bg-panel:#16283D;
+  --bg-panel-2:#1C3049;
+  --paper:#F4EFE3;
+  --paper-dim:#E9E2D0;
+  --ink:#1B2430;
+  --ink-soft:#4A5568;
+  --amber:#F2A93B;
+  --amber-soft:rgba(242,169,59,0.15);
+  --teal:#4FA8A0;
+  --teal-soft:rgba(79,168,160,0.15);
+  --coral:#E8654F;
+  --green:#6FBF73;
+  --grid:rgba(242,169,59,0.07);
+  --line:rgba(244,239,227,0.14);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background:
+    linear-gradient(var(--grid) 1px, transparent 1px) 0 0/40px 40px,
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0/40px 40px,
+    radial-gradient(ellipse at top, #132540 0%, var(--bg-deep) 60%);
+  color:var(--paper);
+  font-family:'Inter',sans-serif;
+  line-height:1.6;
+  min-height:100vh;
+}
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:0.01ms !important; transition-duration:0.01ms !important;}
+}
+.eyebrow{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:0.75rem;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  color:var(--amber);
+  display:flex;align-items:center;gap:8px;
+}
+.eyebrow::before{content:'';width:18px;height:1px;background:var(--amber);}
+h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:-0.01em;}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px;}
+a{color:inherit;}
+
+/* ---------- HEADER ---------- */
+header.top{
+  position:sticky;top:0;z-index:50;
+  background:rgba(14,28,46,0.86);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;padding:14px 24px;}
+.brand{font-family:'IBM Plex Mono',monospace;font-size:0.8rem;color:var(--paper-dim);letter-spacing:0.04em;}
+.brand b{color:var(--amber);}
+nav.pill-nav{display:flex;gap:6px;}
+nav.pill-nav button{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:0.72rem;
+  background:transparent;
+  border:1px solid transparent;
+  color:var(--paper-dim);
+  padding:6px 12px;
+  border-radius:20px;
+  cursor:pointer;
+  transition:all .2s;
+}
+nav.pill-nav button:hover{border-color:var(--line);color:var(--paper);}
+@media(max-width:760px){nav.pill-nav{display:none;}}
+
+/* ---------- HERO ---------- */
+.hero{padding:88px 0 56px;position:relative;overflow:hidden;}
+.hero .wrap{display:grid;grid-template-columns:1.1fr 0.9fr;gap:48px;align-items:center;}
+@media(max-width:840px){.hero .wrap{grid-template-columns:1fr;}}
+.hero h1{font-size:clamp(2.4rem,5vw,3.6rem);line-height:1.05;color:var(--paper);margin:16px 0 18px;}
+.hero h1 em{font-style:normal;color:var(--amber);}
+.hero p.lead{font-size:1.05rem;color:var(--paper-dim);max-width:46ch;}
+.hero .meta-row{display:flex;gap:28px;margin-top:32px;flex-wrap:wrap;}
+.meta-item{font-family:'IBM Plex Mono',monospace;font-size:0.78rem;color:var(--paper-dim);}
+.meta-item b{display:block;font-family:'Space Grotesk',sans-serif;font-size:1.6rem;color:var(--amber);font-weight:700;}
+
+.diagram{
+  position:relative;
+  aspect-ratio:1/1;
+  border:1px dashed var(--line);
+  border-radius:8px;
+  background:var(--bg-panel);
+}
+.diagram svg{width:100%;height:100%;}
+.diagram .node-label{font-family:'IBM Plex Mono',monospace;font-size:11px;fill:var(--paper);}
+.diagram .node-sub{font-family:'Inter',sans-serif;font-size:9px;fill:var(--paper-dim);}
+.diagram circle.node-dot{transform-origin:center;animation:pulse 3s ease-in-out infinite;}
+.diagram circle.node-dot:nth-of-type(2){animation-delay:.4s;}
+.diagram circle.node-dot:nth-of-type(3){animation-delay:.8s;}
+.diagram circle.node-dot:nth-of-type(4){animation-delay:1.2s;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.45;}}
+.diagram path.link{stroke-dasharray:4 4;animation:dash 20s linear infinite;}
+@keyframes dash{to{stroke-dashoffset:-200;}}
+
+section{padding:64px 0;}
+.sec-head{margin-bottom:36px;max-width:70ch;}
+.sec-head h2{font-size:clamp(1.6rem,3vw,2.2rem);margin:10px 0 12px;color:var(--paper);}
+.sec-head p{color:var(--paper-dim);}
+
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px;}
+@media(max-width:700px){.stat-row{grid-template-columns:1fr;}}
+.stat-card{border:1px solid var(--line);border-radius:10px;padding:20px;background:var(--bg-panel);}
+.stat-card .num{font-family:'Space Grotesk',sans-serif;font-size:2rem;color:var(--teal);font-weight:700;}
+.stat-card .lbl{font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:var(--paper-dim);text-transform:uppercase;letter-spacing:.06em;margin-top:4px;}
+.stat-card p{margin-top:10px;font-size:0.9rem;color:var(--paper-dim);}
+
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px;}
+.tab-btn{
+  flex:1;min-width:150px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:0.92rem;
+  background:var(--bg-panel);border:1px solid var(--line);color:var(--paper-dim);
+  padding:14px 16px;border-radius:10px;cursor:pointer;text-align:left;transition:all .2s;position:relative;
+}
+.tab-btn .tab-num{font-family:'IBM Plex Mono',monospace;font-size:0.7rem;color:var(--amber);display:block;margin-bottom:4px;}
+.tab-btn.active{background:var(--amber-soft);border-color:var(--amber);color:var(--paper);}
+.tab-btn:hover:not(.active){border-color:var(--paper-dim);}
+
+.pane{background:var(--paper);color:var(--ink);border-radius:12px;padding:32px;display:none;position:relative;box-shadow:0 20px 40px -20px rgba(0,0,0,0.5);}
+.pane.active{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;animation:fadein .35s ease;}
+@keyframes fadein{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+@media(max-width:760px){.pane.active{grid-template-columns:1fr;}}
+.pane h3{font-size:1.5rem;color:var(--ink);}
+.pane .def{margin:12px 0 18px;color:var(--ink-soft);}
+.pane .ciri-list{list-style:none;display:flex;flex-direction:column;gap:8px;margin-bottom:6px;}
+.pane .ciri-list li{font-size:0.9rem;padding-left:18px;position:relative;color:var(--ink);}
+.pane .ciri-list li::before{content:'—';position:absolute;left:0;color:var(--teal);font-weight:700;}
+.example-box{background:var(--paper-dim);border-left:3px solid var(--amber);border-radius:0 8px 8px 0;padding:18px;}
+.example-box .eg-label{font-family:'IBM Plex Mono',monospace;font-size:0.7rem;text-transform:uppercase;letter-spacing:.06em;color:#8a6a1f;}
+.example-box p{margin-top:8px;font-size:0.92rem;color:var(--ink);}
+.mini-check{margin-top:16px;border-top:1px dashed rgba(27,36,48,0.2);padding-top:16px;}
+.mini-check p.q{font-weight:600;font-size:0.92rem;margin-bottom:10px;}
+.mini-opts{display:flex;gap:8px;flex-wrap:wrap;}
+.mini-opts button{font-family:'Inter',sans-serif;font-size:0.85rem;padding:8px 14px;border-radius:20px;border:1px solid rgba(27,36,48,0.25);background:transparent;cursor:pointer;color:var(--ink);transition:all .15s;}
+.mini-opts button:hover{border-color:var(--ink);}
+.mini-fb{margin-top:10px;font-size:0.85rem;font-weight:600;display:none;}
+.mini-fb.show{display:block;}
+.mini-fb.correct{color:#3f8a45;}
+.mini-fb.wrong{color:var(--coral);}
+
+.case-wrap{border:1px solid var(--line);border-radius:14px;background:var(--bg-panel);padding:32px;}
+.case-top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap;margin-bottom:28px;}
+.case-top h3{font-size:1.4rem;color:var(--paper);}
+.case-top p{color:var(--paper-dim);font-size:0.92rem;max-width:50ch;margin-top:6px;}
+.stepper{display:flex;align-items:center;gap:0;margin-bottom:28px;flex-wrap:wrap;}
+.step-dot{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:0.8rem;color:var(--paper-dim);cursor:pointer;background:var(--bg-deep);transition:all .25s;flex-shrink:0;}
+.step-dot.done{background:var(--teal);border-color:var(--teal);color:#06231f;}
+.step-dot.current{background:var(--amber);border-color:var(--amber);color:#3a2604;box-shadow:0 0 0 4px var(--amber-soft);}
+.step-line{flex:1;height:1px;background:var(--line);min-width:24px;position:relative;overflow:hidden;}
+.step-line .fill{position:absolute;inset:0;background:var(--teal);width:0%;transition:width .4s ease;}
+.case-layer{background:var(--paper);color:var(--ink);border-radius:10px;padding:26px;min-height:190px;animation:fadein .35s ease;}
+.case-layer .layer-eyebrow{font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:#8a6a1f;text-transform:uppercase;letter-spacing:.06em;}
+.case-layer h4{font-size:1.2rem;margin:8px 0 10px;}
+.case-layer ul{margin-left:18px;margin-top:8px;font-size:0.92rem;}
+.case-layer li{margin-bottom:5px;}
+.case-nav{display:flex;justify-content:space-between;margin-top:20px;}
+.btn{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:0.88rem;padding:10px 20px;border-radius:8px;border:1px solid var(--amber);background:transparent;color:var(--amber);cursor:pointer;transition:all .2s;}
+.btn:hover:not(:disabled){background:var(--amber);color:#2a1c04;}
+.btn:disabled{opacity:0.3;cursor:not-allowed;}
+.btn.solid{background:var(--amber);color:#2a1c04;}
+.btn.solid:hover{opacity:0.85;}
+
+.quiz-shell{background:var(--bg-panel);border:1px solid var(--line);border-radius:14px;padding:32px;}
+.quiz-progress{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;}
+.quiz-progress .track{flex:1;height:4px;background:var(--line);border-radius:4px;margin:0 16px;overflow:hidden;}
+.quiz-progress .track .bar{height:100%;background:var(--amber);width:0%;transition:width .3s;}
+.quiz-progress span{font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:var(--paper-dim);white-space:nowrap;}
+.q-card{display:none;}
+.q-card.active{display:block;animation:fadein .3s ease;}
+.q-card p.q-text{font-size:1.1rem;font-weight:600;color:var(--paper);margin-bottom:18px;}
+.q-opts{display:flex;flex-direction:column;gap:10px;}
+.q-opt{text-align:left;padding:14px 16px;border-radius:8px;border:1px solid var(--line);background:var(--bg-deep);color:var(--paper);cursor:pointer;font-family:'Inter',sans-serif;font-size:0.92rem;transition:all .15s;}
+.q-opt:hover{border-color:var(--amber);}
+.q-opt.correct{border-color:var(--green);background:rgba(111,191,115,0.12);}
+.q-opt.wrong{border-color:var(--coral);background:rgba(232,101,79,0.12);}
+.q-opt:disabled{cursor:default;}
+.q-expl{margin-top:14px;font-size:0.85rem;color:var(--paper-dim);border-top:1px dashed var(--line);padding-top:12px;display:none;}
+.q-expl.show{display:block;}
+.q-footer{display:flex;justify-content:flex-end;margin-top:20px;}
+.quiz-result{display:none;text-align:center;padding:20px 0;}
+.quiz-result.show{display:block;animation:fadein .4s ease;}
+.quiz-result .score{font-family:'Space Grotesk',sans-serif;font-size:3rem;color:var(--amber);font-weight:700;}
+.quiz-result p{color:var(--paper-dim);margin-top:8px;}
+
+.reflect-shell{background:var(--bg-panel);border:1px solid var(--line);border-radius:14px;padding:32px;}
+.reflect-item{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line);cursor:pointer;}
+.reflect-item:last-of-type{border-bottom:none;}
+.reflect-item .box{width:22px;height:22px;border:1px solid var(--paper-dim);border-radius:5px;flex-shrink:0;margin-top:2px;display:flex;align-items:center;justify-content:center;transition:all .2s;}
+.reflect-item.checked .box{background:var(--teal);border-color:var(--teal);}
+.reflect-item .box svg{opacity:0;transition:opacity .15s;width:13px;height:13px;}
+.reflect-item.checked .box svg{opacity:1;}
+.reflect-item span.txt{color:var(--paper-dim);font-size:0.94rem;}
+.reflect-item.checked span.txt{color:var(--paper);}
+.reflect-meter{margin-top:22px;}
+.reflect-meter .track{height:6px;background:var(--line);border-radius:4px;overflow:hidden;}
+.reflect-meter .fill{height:100%;background:linear-gradient(90deg,var(--teal),var(--amber));width:0%;transition:width .4s;}
+.reflect-meter p{font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:var(--paper-dim);margin-top:8px;}
+
+footer{padding:40px 0 60px;border-top:1px solid var(--line);margin-top:40px;}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+footer p{font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:var(--paper-dim);}
+
+::selection{background:var(--amber);color:#2a1c04;}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px;}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">KKA · <b>Berpikir Komputasional</b></div>
+    <nav class="pill-nav">
+      <button onclick="scrollToId('intro')">Pengantar</button>
+      <button onclick="scrollToId('pilar')">4 Pilar</button>
+      <button onclick="scrollToId('studi-kasus')">Studi Kasus</button>
+      <button onclick="scrollToId('kuis')">Kuis</button>
+      <button onclick="scrollToId('refleksi')">Refleksi</button>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Informatika · Kelas X · Fase E</div>
+      <h1>Belajar <em>Berpikir Komputasional</em> lewat masalah sehari-hari</h1>
+      <p class="lead">Empat cara berpikir yang dipakai untuk memecahkan masalah rumit menjadi langkah yang jelas dan bisa dikerjakan — dipakai programmer, tapi juga kamu, setiap hari.</p>
+      <div class="meta-row">
+        <div class="meta-item"><b>4</b>Pilar Utama</div>
+        <div class="meta-item"><b>1</b>Studi Kasus Interaktif</div>
+        <div class="meta-item"><b>5</b>Soal Kuis</div>
+      </div>
+    </div>
+    <div class="diagram">
+      <svg viewBox="0 0 300 300">
+        <path class="link" d="M150,150 L80,80" stroke="var(--amber)" stroke-width="1" fill="none" opacity="0.5"/>
+        <path class="link" d="M150,150 L220,80" stroke="var(--teal)" stroke-width="1" fill="none" opacity="0.5"/>
+        <path class="link" d="M150,150 L80,220" stroke="var(--coral)" stroke-width="1" fill="none" opacity="0.5"/>
+        <path class="link" d="M150,150 L220,220" stroke="var(--green)" stroke-width="1" fill="none" opacity="0.5"/>
+        <circle cx="150" cy="150" r="26" fill="var(--bg-deep)" stroke="var(--paper)" stroke-width="1"/>
+        <text x="150" y="147" text-anchor="middle" class="node-label" font-size="9">BK</text>
+        <text x="150" y="158" text-anchor="middle" class="node-sub" font-size="7">berpikir</text>
+        <circle class="node-dot" cx="80" cy="80" r="20" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="1"/>
+        <text x="80" y="77" text-anchor="middle" class="node-label" fill="var(--amber)">1</text>
+        <text x="80" y="98" text-anchor="middle" class="node-sub">Dekomposisi</text>
+        <circle class="node-dot" cx="220" cy="80" r="20" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="1"/>
+        <text x="220" y="77" text-anchor="middle" class="node-label" fill="var(--teal)">2</text>
+        <text x="220" y="98" text-anchor="middle" class="node-sub">Pola</text>
+        <circle class="node-dot" cx="80" cy="220" r="20" fill="rgba(232,101,79,0.15)" stroke="var(--coral)" stroke-width="1"/>
+        <text x="80" y="217" text-anchor="middle" class="node-label" fill="var(--coral)">3</text>
+        <text x="80" y="238" text-anchor="middle" class="node-sub">Abstraksi</text>
+        <circle class="node-dot" cx="220" cy="220" r="20" fill="rgba(111,191,115,0.15)" stroke="var(--green)" stroke-width="1"/>
+        <text x="220" y="217" text-anchor="middle" class="node-label" fill="var(--green)">4</text>
+        <text x="220" y="238" text-anchor="middle" class="node-sub">Algoritma</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="intro">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Pengantar</div>
+      <h2>Kenapa cara berpikir ini penting?</h2>
+      <p>Setiap kali kamu dihadapkan pada masalah besar dan berantakan — mulai dari merencanakan acara sampai menyusun kode program — otakmu butuh cara untuk membuatnya lebih sederhana. Itulah yang dilakukan Berpikir Komputasional: bukan menghafal rumus, tapi kebiasaan berpikir yang bisa dipakai di mana saja.</p>
+    </div>
+    <div class="stat-row">
+      <div class="stat-card">
+        <div class="num">01</div>
+        <div class="lbl">Bukan hanya coding</div>
+        <p>Berpikir Komputasional dipakai untuk memasak, merencanakan perjalanan, bahkan mengatur uang jajan — jauh sebelum layar komputer terlibat.</p>
+      </div>
+      <div class="stat-card">
+        <div class="num">02</div>
+        <div class="lbl">Empat langkah, satu alur</div>
+        <p>Dekomposisi, pengenalan pola, abstraksi, dan algoritma bekerja berurutan — masing-masing menyiapkan langkah berikutnya.</p>
+      </div>
+      <div class="stat-card">
+        <div class="num">03</div>
+        <div class="lbl">Fondasi Fase E</div>
+        <p>Materi ini jadi dasar sebelum kamu masuk ke struktur kontrol, algoritma pemrograman, dan proyek koding di semester berikutnya.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pilar">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Materi Inti</div>
+      <h2>Empat pilar Berpikir Komputasional</h2>
+      <p>Klik tiap pilar untuk melihat definisi, ciri-cirinya, contoh nyata, dan cek pemahaman singkat.</p>
+    </div>
+    <div class="tabs" id="tabButtons"></div>
+    <div id="tabPanes"></div>
+  </div>
+</section>
+
+<section id="studi-kasus">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Signature Activity</div>
+      <h2>Studi kasus: Merancang Pesta Ulang Tahun Kelas</h2>
+      <p>Ikuti proses berpikirnya langkah demi langkah — satu masalah, empat pilar, satu rencana yang siap dijalankan.</p>
+    </div>
+    <div class="case-wrap">
+      <div class="case-top">
+        <div>
+          <h3 id="caseTitle"></h3>
+          <p id="caseIntro"></p>
+        </div>
+      </div>
+      <div class="stepper" id="stepper"></div>
+      <div class="case-layer" id="caseLayer"></div>
+      <div class="case-nav">
+        <button class="btn" id="prevStep" onclick="changeStep(-1)">← Sebelumnya</button>
+        <button class="btn solid" id="nextStep" onclick="changeStep(1)">Lanjut →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="kuis">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Cek Pemahaman</div>
+      <h2>Kuis singkat — 5 soal</h2>
+      <p>Jawab langsung, pembahasan muncul begitu kamu memilih.</p>
+    </div>
+    <div class="quiz-shell">
+      <div class="quiz-progress">
+        <span id="qCounter">Soal 1/5</span>
+        <div class="track"><div class="bar" id="qBar"></div></div>
+        <span id="qScoreLabel">Skor: 0</span>
+      </div>
+      <div id="qContainer"></div>
+      <div class="quiz-result" id="quizResult">
+        <div class="score" id="finalScore">0/5</div>
+        <p id="finalMsg"></p>
+        <button class="btn" style="margin-top:16px" onclick="resetQuiz()">Ulangi Kuis</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="refleksi">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Refleksi Diri</div>
+      <h2>Sudah sejauh mana pemahamanmu?</h2>
+      <p>Centang pernyataan yang benar-benar kamu rasakan sudah kamu kuasai.</p>
+    </div>
+    <div class="reflect-shell">
+      <div id="reflectList"></div>
+      <div class="reflect-meter">
+        <div class="track"><div class="fill" id="reflectFill"></div></div>
+        <p id="reflectText">0 dari 5 tercentang</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Media Pembelajaran Interaktif · Koding &amp; Kecerdasan Artifisial (KKA)</p>
+    <p>Berpikir Komputasional · Kelas X / Fase E · Kurikulum Merdeka</p>
+  </div>
+</footer>
+
+<script>
+function scrollToId(id){document.getElementById(id).scrollIntoView({behavior:'smooth'});}
+
+const pillars = [
+  {
+    key:'dekomposisi', num:'01', title:'Dekomposisi', color:'var(--amber)',
+    def:'Memecah masalah besar dan rumit menjadi bagian-bagian kecil yang lebih mudah dipahami dan dikerjakan satu per satu.',
+    ciri:['Masalah besar dipecah jadi sub-masalah','Setiap bagian bisa dikerjakan terpisah','Membuat masalah terasa lebih ringan'],
+    egLabel:'Contoh: Merencanakan acara ulang tahun',
+    egText:'Daripada memikirkan "acara ulang tahun" sebagai satu hal besar yang membingungkan, kamu memecahnya menjadi: daftar tamu, dekorasi, makanan, dan hiburan. Tiap bagian jadi tugas kecil yang jelas.',
+    q:'Manakah yang merupakan contoh dekomposisi?', opts:['Membagi tugas kelompok menjadi beberapa bagian kecil','Menghafal semua nama presiden Indonesia'], correct:0,
+    fbCorrect:'Tepat! Itu adalah proses memecah tugas besar jadi bagian kecil.', fbWrong:'Belum tepat. Coba pikirkan mana yang melibatkan "memecah menjadi bagian kecil".'
+  },
+  {
+    key:'pola', num:'02', title:'Pengenalan Pola', color:'var(--teal)',
+    def:'Menemukan kemiripan, tren, atau keteraturan dari beberapa masalah atau data, supaya solusi yang pernah berhasil bisa dipakai lagi.',
+    ciri:['Membandingkan beberapa contoh sekaligus','Mencari kesamaan atau hal yang berulang','Solusi lama bisa dipakai untuk masalah baru yang mirip'],
+    egLabel:'Contoh: Jadwal kegiatan mingguan',
+    egText:'Kamu menyadari bahwa setiap Senin selalu ada upacara, setiap Jumat selalu olahraga. Dengan mengenali pola ini, kamu bisa menyiapkan perlengkapan yang tepat tanpa harus mengecek ulang setiap minggu.',
+    q:'Pengenalan pola paling terlihat saat kamu...', opts:['Menyadari tugas Matematika selalu dikumpulkan tiap hari Rabu','Menulis satu langkah demi satu langkah membuat mi instan'], correct:0,
+    fbCorrect:'Benar — itu artinya kamu mengenali keteraturan yang berulang.', fbWrong:'Coba lagi. Pengenalan pola berkaitan dengan sesuatu yang berulang/mirip.'
+  },
+  {
+    key:'abstraksi', num:'03', title:'Abstraksi', color:'var(--coral)',
+    def:'Fokus pada informasi yang penting saja, dan mengabaikan detail yang tidak relevan terhadap masalah yang sedang diselesaikan.',
+    ciri:['Menyaring info penting vs tidak penting','Menyederhanakan sesuatu yang rumit','Hasilnya lebih mudah dipahami tanpa kehilangan inti masalah'],
+    egLabel:'Contoh: Peta rute ke sekolah',
+    egText:'Peta rute tidak menggambar setiap pohon atau warna cat rumah di jalan. Ia hanya menampilkan jalan, belokan, dan titik penting — cukup untuk membantumu sampai tujuan.',
+    q:'Contoh abstraksi yang tepat adalah...', opts:['Peta transportasi yang hanya menampilkan jalur dan halte, tanpa detail bangunan','Mencatat semua warna rumah di sepanjang jalan menuju sekolah'], correct:0,
+    fbCorrect:'Pas! Peta itu menyederhanakan info, hanya menyisakan yang penting.', fbWrong:'Belum pas — abstraksi berarti membuang detail yang tidak perlu.'
+  },
+  {
+    key:'algoritma', num:'04', title:'Algoritma', color:'var(--green)',
+    def:'Menyusun langkah-langkah yang berurutan dan jelas untuk menyelesaikan masalah atau menjalankan sebuah tugas.',
+    ciri:['Langkah-langkahnya berurutan','Setiap langkah jelas dan tidak ambigu','Jika diikuti dengan benar, hasilnya konsisten'],
+    egLabel:'Contoh: Membuat mi instan',
+    egText:'Rebus air → masukkan mi → tunggu 3 menit → tiriskan → campur bumbu → mi siap disajikan. Urutan ini adalah algoritma: jelas, berurutan, dan selalu memberi hasil yang sama.',
+    q:'Sebuah algoritma yang baik harus...', opts:['Memiliki langkah yang urut dan jelas','Boleh diacak urutannya asal isinya sama'], correct:0,
+    fbCorrect:'Betul, urutan yang jelas adalah inti dari sebuah algoritma.', fbWrong:'Kurang tepat — urutan langkah sangat menentukan hasil algoritma.'
+  }
+];
+
+const tabButtons = document.getElementById('tabButtons');
+const tabPanes = document.getElementById('tabPanes');
+
+pillars.forEach((p, i) => {
+  const btn = document.createElement('button');
+  btn.className = 'tab-btn' + (i===0 ? ' active' : '');
+  btn.innerHTML = `<span class="tab-num">${p.num}</span>${p.title}`;
+  btn.onclick = () => showTab(i);
+  btn.id = 'tabbtn-' + p.key;
+  tabButtons.appendChild(btn);
+
+  const pane = document.createElement('div');
+  pane.className = 'pane' + (i===0 ? ' active' : '');
+  pane.id = 'pane-' + p.key;
+  pane.innerHTML = `
+    <div>
+      <h3>${p.num} · ${p.title}</h3>
+      <p class="def">${p.def}</p>
+      <ul class="ciri-list">${p.ciri.map(c => `<li>${c}</li>`).join('')}</ul>
+    </div>
+    <div>
+      <div class="example-box">
+        <div class="eg-label">${p.egLabel}</div>
+        <p>${p.egText}</p>
+      </div>
+      <div class="mini-check">
+        <p class="q">Cek cepat: ${p.q}</p>
+        <div class="mini-opts">
+          <button onclick="checkMini(this, ${i}, 0)">${p.opts[0]}</button>
+          <button onclick="checkMini(this, ${i}, 1)">${p.opts[1]}</button>
+        </div>
+        <p class="mini-fb" id="fb-${p.key}"></p>
+      </div>
+    </div>
+  `;
+  tabPanes.appendChild(pane);
+});
+
+function showTab(i){
+  pillars.forEach((p, idx) => {
+    document.getElementById('tabbtn-' + p.key).classList.toggle('active', idx === i);
+    document.getElementById('pane-' + p.key).classList.toggle('active', idx === i);
+  });
+}
+
+function checkMini(btn, pillarIdx, choiceIdx){
+  const p = pillars[pillarIdx];
+  const fb = document.getElementById('fb-' + p.key);
+  const opts = btn.parentElement.querySelectorAll('button');
+  opts.forEach(o => o.disabled = true);
+  if(choiceIdx === p.correct){
+    fb.textContent = p.fbCorrect;
+    fb.className = 'mini-fb show correct';
+  } else {
+    fb.textContent = p.fbWrong;
+    fb.className = 'mini-fb show wrong';
+  }
+}
+
+const caseSteps = [
+  {
+    eyebrow:'Langkah 1 · Dekomposisi', title:'Pecah acaranya jadi bagian kecil',
+    body:'"Bikin pesta ulang tahun kelas" terasa besar dan membingungkan kalau dipikirkan sekaligus. Pecah dulu jadi tugas-tugas kecil:',
+    list:['Undangan &amp; daftar tamu','Dekorasi kelas','Makanan &amp; minuman','Games &amp; hiburan','Dokumentasi (foto/video)']
+  },
+  {
+    eyebrow:'Langkah 2 · Pengenalan Pola', title:'Lihat pola dari acara-acara sebelumnya',
+    body:'Kelas pernah bikin acara perpisahan dan class meeting. Dari situ terlihat pola yang selalu muncul, jadi kamu tak perlu berpikir dari nol:',
+    list:['Selalu butuh koordinator tiap bagian (pola pembagian peran)','Snack &amp; minuman selalu jadi kebutuhan utama','Musik/games selalu bikin suasana lebih hidup']
+  },
+  {
+    eyebrow:'Langkah 3 · Abstraksi', title:'Fokus ke hal yang benar-benar penting',
+    body:'Tidak semua detail perlu dipikirkan sekarang. Saring dulu, mana yang penting untuk keputusan awal:',
+    list:['Penting: budget, jumlah tamu, lokasi, waktu','Belum penting sekarang: merek snack, warna balon, playlist detail','Detail kecil bisa menyusul setelah kerangka besar disepakati']
+  },
+  {
+    eyebrow:'Langkah 4 · Algoritma', title:'Susun jadi langkah berurutan',
+    body:'Sekarang semua bagian digabung jadi rencana kerja yang urut dan bisa langsung dijalankan:',
+    list:['1. Rapat singkat, bagi peran per bagian','2. Tiap koordinator kumpulkan kebutuhan &amp; estimasi biaya','3. Belanja &amp; siapkan dekorasi H-1','4. Hari H: setup 1 jam sebelum acara mulai','5. Evaluasi singkat setelah acara selesai']
+  }
+];
+
+let curStep = 0;
+const stepperEl = document.getElementById('stepper');
+
+function buildStepper(){
+  stepperEl.innerHTML = '';
+  caseSteps.forEach((s, i) => {
+    const dot = document.createElement('div');
+    dot.className = 'step-dot';
+    dot.textContent = i+1;
+    dot.onclick = () => { curStep = i; renderCase(); };
+    dot.id = 'dot-' + i;
+    stepperEl.appendChild(dot);
+    if(i < caseSteps.length - 1){
+      const line = document.createElement('div');
+      line.className = 'step-line';
+      line.innerHTML = '<div class="fill" id="fill-'+i+'"></div>';
+      stepperEl.appendChild(line);
+    }
+  });
+}
+
+function renderCase(){
+  document.getElementById('caseTitle').textContent = 'Merencanakan Pesta Ulang Tahun Kelas';
+  document.getElementById('caseIntro').textContent = 'Satu masalah nyata, diselesaikan dengan urutan empat pilar Berpikir Komputasional.';
+
+  caseSteps.forEach((s, i) => {
+    const dot = document.getElementById('dot-' + i);
+    dot.classList.remove('done','current');
+    if(i < curStep) dot.classList.add('done');
+    if(i === curStep) dot.classList.add('current');
+    if(i < caseSteps.length - 1){
+      document.getElementById('fill-' + i).style.width = (i < curStep ? '100%' : '0%');
+    }
+  });
+
+  const s = caseSteps[curStep];
+  document.getElementById('caseLayer').innerHTML = `
+    <div class="layer-eyebrow">${s.eyebrow}</div>
+    <h4>${s.title}</h4>
+    <p>${s.body}</p>
+    <ul>${s.list.map(li => `<li>${li}</li>`).join('')}</ul>
+  `;
+  document.getElementById('prevStep').disabled = curStep === 0;
+  document.getElementById('nextStep').textContent = curStep === caseSteps.length - 1 ? 'Selesai ✓' : 'Lanjut →';
+  document.getElementById('nextStep').disabled = curStep === caseSteps.length - 1;
+}
+
+function changeStep(dir){
+  curStep = Math.max(0, Math.min(caseSteps.length - 1, curStep + dir));
+  renderCase();
+}
+
+buildStepper();
+renderCase();
+
+const quizData = [
+  {
+    q:'Mengubah "menyusun acara study tour" menjadi daftar tugas kecil seperti transportasi, konsumsi, dan rute, adalah contoh dari...',
+    opts:['Dekomposisi','Abstraksi','Pengenalan Pola','Algoritma'], correct:0,
+    expl:'Memecah satu masalah besar menjadi bagian-bagian kecil yang lebih mudah dikerjakan adalah inti dari dekomposisi.'
+  },
+  {
+    q:'Seorang siswa menyadari bahwa setiap ulangan Matematika selalu diadakan di minggu ketiga tiap bulan. Ini adalah contoh...',
+    opts:['Algoritma','Pengenalan Pola','Dekomposisi','Abstraksi'], correct:1,
+    expl:'Menemukan keteraturan yang berulang dari beberapa kejadian adalah pengenalan pola.'
+  },
+  {
+    q:'Denah evakuasi gedung hanya menampilkan pintu, tangga, dan jalur keluar — tanpa detail furnitur di tiap ruangan. Ini menunjukkan proses...',
+    opts:['Algoritma','Dekomposisi','Abstraksi','Pengenalan Pola'], correct:2,
+    expl:'Menyederhanakan informasi dan hanya menampilkan hal yang relevan adalah abstraksi.'
+  },
+  {
+    q:'Manakah yang PALING menggambarkan sebuah algoritma?',
+    opts:['Kumpulan ide acak tentang suatu topik','Langkah-langkah berurutan untuk mencapai hasil tertentu','Daftar semua kemungkinan tanpa urutan','Ringkasan dari banyak masalah berbeda'], correct:1,
+    expl:'Algoritma selalu berupa langkah-langkah yang tersusun urut dan jelas.'
+  },
+  {
+    q:'Urutan proses Berpikir Komputasional yang umum digunakan untuk menyelesaikan masalah adalah...',
+    opts:['Algoritma → Pola → Abstraksi → Dekomposisi','Dekomposisi → Pengenalan Pola → Abstraksi → Algoritma','Abstraksi → Dekomposisi → Algoritma → Pola','Pola → Algoritma → Dekomposisi → Abstraksi'], correct:1,
+    expl:'Alur umumnya: pecah masalah (dekomposisi) → cari pola → sederhanakan (abstraksi) → susun langkah (algoritma).'
+  }
+];
+
+let curQ = 0, score = 0, answered = [];
+const qContainer = document.getElementById('qContainer');
+
+function buildQuiz(){
+  qContainer.innerHTML = '';
+  quizData.forEach((item, i) => {
+    const card = document.createElement('div');
+    card.className = 'q-card' + (i===0 ? ' active' : '');
+    card.id = 'qcard-' + i;
+    card.innerHTML = `
+      <p class="q-text">${i+1}. ${item.q}</p>
+      <div class="q-opts">
+        ${item.opts.map((o, oi) => `<button class="q-opt" onclick="answerQ(${i},${oi})">${o}</button>`).join('')}
+      </div>
+      <p class="q-expl" id="expl-${i}">${item.expl}</p>
+      <div class="q-footer">
+        <button class="btn" id="next-${i}" style="display:none" onclick="nextQ(${i})">${i === quizData.length-1 ? 'Lihat Skor' : 'Soal Berikutnya →'}</button>
+      </div>
+    `;
+    qContainer.appendChild(card);
+  });
+  updateQuizProgress();
+}
+
+function updateQuizProgress(){
+  document.getElementById('qCounter').textContent = `Soal ${curQ+1}/${quizData.length}`;
+  document.getElementById('qBar').style.width = ((curQ)/(quizData.length))*100 + '%';
+  document.getElementById('qScoreLabel').textContent = `Skor: ${score}`;
+}
+
+function answerQ(qi, oi){
+  if(answered[qi] !== undefined) return;
+  answered[qi] = oi;
+  const item = quizData[qi];
+  const card = document.getElementById('qcard-' + qi);
+  const opts = card.querySelectorAll('.q-opt');
+  opts.forEach((btn, idx) => {
+    btn.disabled = true;
+    if(idx === item.correct) btn.classList.add('correct');
+    else if(idx === oi) btn.classList.add('wrong');
+  });
+  if(oi === item.correct) score++;
+  document.getElementById('expl-' + qi).classList.add('show');
+  document.getElementById('next-' + qi).style.display = 'inline-block';
+  document.getElementById('qScoreLabel').textContent = `Skor: ${score}`;
+}
+
+function nextQ(qi){
+  if(qi < quizData.length - 1){
+    document.getElementById('qcard-' + qi).classList.remove('active');
+    curQ = qi + 1;
+    document.getElementById('qcard-' + curQ).classList.add('active');
+    updateQuizProgress();
+  } else {
+    document.getElementById('qCounter').textContent = `Soal ${quizData.length}/${quizData.length}`;
+    document.getElementById('qBar').style.width = '100%';
+    qContainer.style.display = 'none';
+    const res = document.getElementById('quizResult');
+    res.classList.add('show');
+    document.getElementById('finalScore').textContent = `${score}/${quizData.length}`;
+    const msg = score === quizData.length ? 'Sempurna! Kamu paham betul keempat pilar Berpikir Komputasional.' :
+      score >= 3 ? 'Bagus! Sedikit lagi untuk menguasai semuanya — coba baca ulang bagian yang masih ragu.' :
+      'Belum maksimal. Yuk buka lagi bagian "4 Pilar" di atas, lalu coba kuisnya sekali lagi.';
+    document.getElementById('finalMsg').textContent = msg;
+  }
+}
+
+function resetQuiz(){
+  curQ = 0; score = 0; answered = [];
+  qContainer.style.display = 'block';
+  document.getElementById('quizResult').classList.remove('show');
+  buildQuiz();
+}
+
+buildQuiz();
+
+const reflectItems = [
+  'Saya bisa menjelaskan apa itu Dekomposisi dengan bahasa saya sendiri.',
+  'Saya bisa memberi contoh Pengenalan Pola dari kehidupan sehari-hari.',
+  'Saya memahami kenapa Abstraksi berarti "membuang detail yang tidak perlu".',
+  'Saya bisa menyusun Algoritma sederhana dalam langkah yang berurutan.',
+  'Saya bisa mengurutkan keempat pilar untuk menyelesaikan satu masalah nyata.'
+];
+const reflectList = document.getElementById('reflectList');
+let checkedCount = 0;
+
+reflectItems.forEach((txt, i) => {
+  const row = document.createElement('div');
+  row.className = 'reflect-item';
+  row.id = 'ritem-' + i;
+  row.innerHTML = `
+    <div class="box"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#06231f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <span class="txt">${txt}</span>
+  `;
+  row.onclick = () => toggleReflect(i);
+  reflectList.appendChild(row);
+});
+
+function toggleReflect(i){
+  const row = document.getElementById('ritem-' + i);
+  row.classList.toggle('checked');
+  checkedCount = document.querySelectorAll('.reflect-item.checked').length;
+  document.getElementById('reflectFill').style.width = (checkedCount/reflectItems.length*100) + '%';
+  document.getElementById('reflectText').textContent = `${checkedCount} dari ${reflectItems.length} tercentang`;
+}
+</script>
+</body>
+</html>
